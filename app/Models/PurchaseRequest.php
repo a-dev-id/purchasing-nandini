@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PurchaseRequestOptions;
 use Database\Factories\PurchaseRequestFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -40,5 +41,20 @@ class PurchaseRequest extends Model
     public function prMessages(): HasMany
     {
         return $this->hasMany(PrMessage::class);
+    }
+
+    public function reference(): string
+    {
+        return 'PR-'.str_pad((string) $this->id, 6, '0', STR_PAD_LEFT);
+    }
+
+    public function statusLabel(): string
+    {
+        return PurchaseRequestOptions::purchaseRequestStatusLabel($this->status);
+    }
+
+    public function priorityLabel(): string
+    {
+        return PurchaseRequestOptions::priorityLabel($this->priority);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Auth;
 
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -22,6 +23,8 @@ class Login extends Component
 
     public function login(): mixed
     {
+        $this->email = Str::lower(trim($this->email));
+
         $credentials = $this->validate([
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
@@ -29,13 +32,25 @@ class Login extends Component
 
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($credentials, $this->remember)) {
+        if (! Auth::validate($credentials)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'email' => __('auth.failed'),
             ]);
         }
+
+        $user = User::query()->where('email', $this->email)->firstOrFail();
+
+        if (! $user->is_active) {
+            RateLimiter::clear($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => 'Your account is inactive. Please contact an administrator.',
+            ]);
+        }
+
+        Auth::login($user, $this->remember);
 
         RateLimiter::clear($this->throttleKey());
         session()->regenerate();

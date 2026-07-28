@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PurchaseRequestOptions;
 use Database\Factories\ItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,5 +31,10 @@ class Item extends Model
     public function itemVendors(): HasMany
     {
         return $this->hasMany(ItemVendor::class);
+    }
+
+    public function statusLabel(): string
+    {
+        return PurchaseRequestOptions::itemStatusLabel($this->status);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\UserRoles;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'department_id', 'role'])]
+#[Fillable(['name', 'email', 'password', 'department_id', 'role', 'is_active'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -29,6 +30,7 @@ class User extends Authenticatable
         return [
             'department_id' => 'integer',
             'email_verified_at' => 'datetime',
+            'is_active' => 'boolean',
             'password' => 'hashed',
             'role' => 'string',
         ];
@@ -47,5 +49,20 @@ class User extends Authenticatable
     public function prMessages(): HasMany
     {
         return $this->hasMany(PrMessage::class);
+    }
+
+    public function isAdministrator(): bool
+    {
+        return $this->role === UserRoles::ADMINISTRATOR;
+    }
+
+    public function isRequester(): bool
+    {
+        return $this->role === UserRoles::REQUESTER;
+    }
+
+    public function roleLabel(): string
+    {
+        return UserRoles::label($this->role);
     }
 }

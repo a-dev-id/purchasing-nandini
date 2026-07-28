@@ -21,6 +21,23 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Dashboard
                     </x-nav-link>
+                    @if (auth()->user()->isAdministrator())
+                        <div class="mt-1 space-y-1">
+                            <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                                Users
+                            </x-nav-link>
+                            <x-nav-link :href="route('admin.departments.index')" :active="request()->routeIs('admin.departments.*')">
+                                Departments
+                            </x-nav-link>
+                        </div>
+                    @endif
+                    @if (auth()->user()->isRequester())
+                        <div class="mt-1">
+                            <x-nav-link :href="route('purchase-requests.index')" :active="request()->routeIs('purchase-requests.*')">
+                                Purchase Requests
+                            </x-nav-link>
+                        </div>
+                    @endif
                 </nav>
 
                 <div class="border-t border-slate-200 p-4">
@@ -55,6 +72,23 @@
                             <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                                 Dashboard
                             </x-nav-link>
+                            @if (auth()->user()->isAdministrator())
+                                <div class="mt-1 space-y-1">
+                                    <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                                        Users
+                                    </x-nav-link>
+                                    <x-nav-link :href="route('admin.departments.index')" :active="request()->routeIs('admin.departments.*')">
+                                        Departments
+                                    </x-nav-link>
+                                </div>
+                            @endif
+                            @if (auth()->user()->isRequester())
+                                <div class="mt-1">
+                                    <x-nav-link :href="route('purchase-requests.index')" :active="request()->routeIs('purchase-requests.*')">
+                                        Purchase Requests
+                                    </x-nav-link>
+                                </div>
+                            @endif
                         </nav>
 
                         <div class="mt-4 border-t border-slate-200 pt-4">
